@@ -394,10 +394,10 @@ label scenario_two:
                 play sound "voice_lines/106.mp3"
                 b "I know that. I'm not saying we should have ignored them."
 
-                #play sound "voice_lines/107.mp3"
+                play sound "voice_lines/107.mp3"
                 b "I just wish people had acknowledged the work I'd put into it."
 
-                #play sound "voice_lines/108.mp3"
+                play sound "voice_lines/108.mp3"
                 y "{i}I've defended the decision without addressing what Person B was actually trying to tell me.{/i}"
 
         "Acknowledge their effort and ask what would have helped them feel heard.":
@@ -405,25 +405,25 @@ label scenario_two:
                 $ inclusion_score += 2
                 $ resolution_score += 1
 
-                #play sound "voice_lines/109.mp3"
+                play sound "voice_lines/109.mp3"
                 y "I can see you've put a lot of work into this, and I don't think that effort was recognised enough tonight."
 
-                #play sound "voice_lines/110.mp3"
+                play sound "voice_lines/110.mp3"
                 y "Can you tell me what felt most frustrating about the discussion?"
 
-                #play sound "voice_lines/111.mp3"
+                play sound "voice_lines/111.mp3"
                 b "I felt like people had already decided it wouldn't work before I'd finished explaining it."
 
-                #play sound "voice_lines/112.mp3"
+                play sound "voice_lines/112.mp3"
                 y "That's worth reflecting on. We needed to examine the risks, but we also needed to give your proposal a fair hearing."
 
-                #play sound "voice_lines/113.mp3"
+                play sound "voice_lines/113.mp3"
                 b "Exactly. I'm happy to work through the concerns. I just don't want the initiative dismissed before we've properly considered it."
 
-                #play sound "voice_lines/114.mp3"
+                play sound "voice_lines/114.mp3"
                 y "That's fair. I'll raise how we structure these discussions at our next meeting, so we can challenge ideas without making people feel their contributions aren't valued."
 
-                #play sound "voice_lines/115.mp3"
+                play sound "voice_lines/115.mp3"
                 y "{i}Empathy doesn't mean agreeing with Person B's proposal. It means recognising their experience and considering whether our process could have been better.{/i}"
 
         "Tell them not to take disagreement personally.":
@@ -431,13 +431,13 @@ label scenario_two:
                 $ inclusion_score += 0
                 $ resolution_score += 0
 
-                #play sound "voice_lines/116.mp3"
+                play sound "voice_lines/116.mp3"
                 y "It's a Trustee meeting. People are going to disagree with you sometimes."
 
                 play sound "voice_lines/117.mp3"
                 b "I know. That doesn't mean it felt constructive."
 
-                #play sound "voice_lines/118.mp3"
+                play sound "voice_lines/118.mp3"
                 y "{i}I've treated their concern as an overreaction instead of considering whether the way we handled the discussion contributed to it.{/i}"
 
     play sound "voice_lines/119.mp3"
@@ -455,68 +455,68 @@ label scenario_two:
         play sound "voice_lines/126.mp3"
         "Advice: Practice listening to understand rather than simply preparing your next response."
 
-        #play sound "voice_lines/127.mp3"
+        play sound "voice_lines/127.mp3"
         "Ask yourself whether you could accurately explain the other person's viewpoint before deciding how to proceed."
 
     else:
 
-        #play sound "voice_lines/128.mp3"
+        play sound "voice_lines/128.mp3"
         "Your decisions suggest that you made an effort to understand other perspectives and engage constructively with disagreement."
 
-        #play sound "voice_lines/129.mp3"
+        play sound "voice_lines/129.mp3"
         "Advice: Continue asking open questions, acknowledging concerns and checking your understanding."
 
-        #play sound "voice_lines/130.mp3"
+        play sound "voice_lines/130.mp3"
         "As a trustee, remember that listening to a viewpoint does not mean you must agree with it."
 
     if inclusion_score < 3:
         
-        #play sound "voice_lines/135.mp3"
+        play sound "voice_lines/135.mp3"
         "You demonstrated some awareness of inclusion, but there may have been missed opportunities to ensure that everyone could contribute meaningfully."
 
-        #play sound "voice_lines/136.mp3"
+        play sound "voice_lines/136.mp3"
         "Advice: Check whose contributions are influencing the discussion and whose are being overlooked."
 
-        #play sound "voice_lines/137.mp3"
+        play sound "voice_lines/137.mp3"
         "Encourage different viewpoints and explain how contributions have informed the final decision."
 
     else:
         
-        #play sound "voice_lines/138.mp3"
+        play sound "voice_lines/138.mp3"
         "Your decisions suggest that you valued different perspectives and recognised the importance of giving people a meaningful opportunity to participate."
 
-        #play sound "voice_lines/139.mp3"
+        play sound "voice_lines/139.mp3"
         "Advice: Continue creating space for different viewpoints, especially when there is a strong consensus or a more senior voice dominates."
 
-        #play sound "voice_lines/140.mp3"
+        play sound "voice_lines/140.mp3"
         "Make sure that disagreement can be expressed respectfully without people fearing that they will be dismissed."
 
     if resolution_score < 3:
 
-        #play sound "voice_lines/145.mp3"
+        play sound "voice_lines/145.mp3"
         "You may have made some progress towards resolving the disagreement, but important concerns or next steps could remain unclear."
 
-        #play sound "voice_lines/146.mp3"
+        play sound "voice_lines/146.mp3"
         "Advice: Summarise the points of agreement and disagreement. Clarify the decision and explain the reasoning behind it."
 
-        #play sound "voice_lines/147.mp3"
+        play sound "voice_lines/147.mp3"
         "Remember that a constructive outcome does not require everyone to hold the same opinion."
 
     else:
-        #play sound "voice_lines/148.mp3"
+        play sound "voice_lines/148.mp3"
         "Your decisions suggest that you approached disagreement in a way that helped move the group towards a constructive outcome."
 
-        #play sound "voice_lines/149.mp3"
+        play sound "voice_lines/149.mp3"
         "Advice: Continue seeking solutions that address the underlying issues rather than simply ending the disagreement."
 
-        #play sound "voice_lines/150.mp3"
+        play sound "voice_lines/150.mp3"
         "Make sure decisions, responsibilities and follow-up actions are clear, and check that unresolved concerns are not being ignored."       
 
-    #play sound "voice_lines/151.mp3"
+    play sound "voice_lines/151.mp3"
     y "{i}As a Trustee, I don't need to win every argument or make everyone happy. I need to help create the conditions for thoughtful decisions.{/i}"
 
-    #play sound "voice_lines/152.mp3"
+    play sound "voice_lines/152.mp3"
     y "{i}And ideally, I need to do that before the biscuits run out. Some conflicts are beyond even the most experienced leadership team.{/i}"
 
-    #play sound "voice_lines/153.mp3"
+    play sound "voice_lines/153.mp3"
     "Simulated Scenario Finished! Press left click on your mouse / tap your mousepad or screen to return to the menu."
