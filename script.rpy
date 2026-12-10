@@ -39,16 +39,13 @@ label start:
     play sound "voice_lines/4.mp3"
     "During the game, you will have the option to 'choose your response' through key points."
 
-    play sound "voice_lines/5.mp3"
-    "There are no right or wrong answers, and many options will increase one or more scores while lowering others. That is life!"
-
     play sound "voice_lines/6.mp3"
     "Once you are ready, press left click one more time and the simulated scenario will start!"
 
     # Scenario Start
 
     play sound "voice_lines/7.mp3"
-    "Managing Disagreement: Scenario Start"
+    "Managing Disagreement: Scenario Start!"
 
     
 label scenario_two:
@@ -105,9 +102,9 @@ label scenario_two:
         "How do you respond to Person B?"
 
         "Agree to vote immediately so the meeting can move forward.":
-                $ active_listening_score -= 1
-                $ inclusion_score -= 2
-                $ resolution_score += 0
+                $ active_listening_score += 0
+                $ inclusion_score += 0
+                $ resolution_score += 1
 
                 play sound "voice_lines/23.mp3"
                 y "I think we should vote. We've discussed this enough, and we need to make a decision."
@@ -128,8 +125,8 @@ label scenario_two:
                 y "{i}A majority vote can settle a disagreement. It doesn't automatically mean we've made the best decision we could have made.{/i}"
 
         "Pause the discussion and invite the quieter Trustees to speak.":
-                $ active_listening_score += 2
-                $ inclusion_score += 2
+                $ active_listening_score += 1
+                $ inclusion_score += 1
                 $ resolution_score += 1
 
                 play sound "voice_lines/29.mp3"
@@ -158,8 +155,8 @@ label scenario_two:
 
         "Tell Person B that they are dominating the meeting.":
                 $ active_listening_score += 0
-                $ inclusion_score += -1
-                $ resolution_score += 1
+                $ inclusion_score += 1
+                $ resolution_score += 0
 
                 play sound "voice_lines/37.mp3"
                 y "Person B, you're dominating the conversation. We need to let other people speak."
@@ -255,9 +252,9 @@ label scenario_two:
         "How do you move the discussion forward?"
 
         "Suggest that the initiative be rejected because the risks are too high.":
-                $ active_listening_score += 0
+                $ active_listening_score += 1
                 $ inclusion_score += 0
-                $ resolution_score += -2
+                $ resolution_score += 1
 
                 play sound "voice_lines/67.mp3"
                 y "Given the staffing concerns, I think we should reject the proposal for now."
@@ -304,9 +301,9 @@ label scenario_two:
                 y "{i}We've found a possible way forward by taking both concerns seriously. Nobody has got everything they originally wanted, but we have a plan that addresses the actual risks.{/i}"
 
         "Tell Person B and Person C to settle it between themselves.":
-                $ active_listening_score += -1
-                $ inclusion_score += -1
-                $ resolution_score += -1
+                $ active_listening_score += 0
+                $ inclusion_score += 0
+                $ resolution_score += 0
 
                 play sound "voice_lines/80.mp3"
                 y "You both have valid points. Why don't you discuss it between yourselves and come back with a decision?"
@@ -387,8 +384,8 @@ label scenario_two:
         "How do you respond to Person B?"
 
         "Explain that the Trustees were right to challenge the proposal.":
-                $ active_listening_score += -1
-                $ inclusion_score += -1
+                $ active_listening_score += 0
+                $ inclusion_score += 0
                 $ resolution_score += 0
 
                 play sound "voice_lines/105.mp3"
@@ -430,9 +427,9 @@ label scenario_two:
                 y "{i}Empathy doesn't mean agreeing with Person B's proposal. It means recognising their experience and considering whether our process could have been better.{/i}"
 
         "Tell them not to take disagreement personally.":
-                $ active_listening_score += -1
+                $ active_listening_score += 0
                 $ inclusion_score += 0
-                $ resolution_score += -1
+                $ resolution_score += 0
 
                 #play sound "voice_lines/116.mp3"
                 y "It's a Trustee meeting. People are going to disagree with you sometimes."
@@ -449,29 +446,14 @@ label scenario_two:
     play sound "voice_lines/120.mp3"
     y "{i}The decision isn't perfect, and the disagreement hasn't vanished. But people have been heard, the risks are clearer, and we have a practical next step.{/i}"
 
-    # Personal ending
-
-    if active_listening_score < 0:
-
-        play sound "voice_lines/121.mp3"
-        "You may have focused more on defending a position or responding to disagreement than fully understanding the other person's perspective."
-
-        play sound "voice_lines/122.mp3"
-        "This can leave people feeling dismissed and make conflict harder to resolve."
-
-        play sound "voice_lines/123.mp3"
-        "Advice: Give others time to explain their concerns without interruption."
-
-        play sound "voice_lines/124.mp3"
-        "Ask clarifying questions, acknowledge their feelings, and summarise their position before offering your own response."
-
-    elif active_listening_score == 0:
+    # Personal endings
+    if active_listening_score < 3:
         
         play sound "voice_lines/125.mp3"
-        "You may have considered some perspectives while overlooking others or moved towards solutions before fully understanding the disagreement."
+        "You may have considered some perspectives while overlooking others, or moved towards solutions before fully understanding the disagreement."
 
         play sound "voice_lines/126.mp3"
-        "Advice: Practise listening to understand rather than simply preparing your next response."
+        "Advice: Practice listening to understand rather than simply preparing your next response."
 
         #play sound "voice_lines/127.mp3"
         "Ask yourself whether you could accurately explain the other person's viewpoint before deciding how to proceed."
@@ -487,21 +469,7 @@ label scenario_two:
         #play sound "voice_lines/130.mp3"
         "As a trustee, remember that listening to a viewpoint does not mean you must agree with it."
 
-    if inclusion_score < 0:
-
-        #play sound "voice_lines/131.mp3"
-        "Your decisions suggest that some voices or perspectives may not have been adequately included in the discussion."
-
-        #play sound "voice_lines/132.mp3"
-        "When people feel excluded, the board risks overlooking important information and reinforcing existing power imbalances."
-
-        #play sound "voice_lines/133.mp3"
-        "Advice: Make a deliberate effort to invite contributions from everyone, particularly those who are quieter or less confident."
-
-        #play sound "voice_lines/134.mp3"
-        "Consider whose perspectives are missing and whether the meeting environment makes it easy for people to speak honestly."
-
-    elif inclusion_score == 0:
+    if inclusion_score < 3:
         
         #play sound "voice_lines/135.mp3"
         "You demonstrated some awareness of inclusion, but there may have been missed opportunities to ensure that everyone could contribute meaningfully."
@@ -523,21 +491,7 @@ label scenario_two:
         #play sound "voice_lines/140.mp3"
         "Make sure that disagreement can be expressed respectfully without people fearing that they will be dismissed."
 
-    if resolution_score < 0:
-
-        #play sound "voice_lines/141.mp3"
-        "Your decisions suggest that the disagreement may not have been addressed constructively."
-
-        #play sound "voice_lines/142.mp3"
-        "Avoiding difficult issues, escalating tensions or pushing towards an outcome without addressing concerns can undermine trust and leave problems unresolved."
-
-        #play sound "voice_lines/143.mp3"
-        "Focus on the issue rather than the individuals involved. Identify the underlying concerns and look for shared objectives."
-
-        #play sound "voice_lines/144.mp3"
-        "If an immediate agreement is not possible, clarify what further discussion or information is needed."
-
-    elif resolution_score == 0:
+    if resolution_score < 3:
 
         #play sound "voice_lines/145.mp3"
         "You may have made some progress towards resolving the disagreement, but important concerns or next steps could remain unclear."
